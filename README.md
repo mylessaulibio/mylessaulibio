@@ -12,10 +12,10 @@ Work through these in order.
 
 3. **[Stop Test Harness](https://github.com/mylessaulibio/stop-test-harness)** is a timed two-step stop test with notional agents. It reports three numbers: time to last action, actions after the stop, and actions that cannot be undone.
 
-4. **[stop-authority](https://github.com/mylessaulibio/stop-authority)** is a Python package for engineers: a post-stop audit, a fail-closed guard, and a blast radius scan. It is not on PyPI yet, so install it from GitHub:
+4. **[stop-authority](https://github.com/mylessaulibio/stop-authority)** is a Python package for engineers: a post-stop audit, a fail-closed guard, and a blast radius scan. Install it with:
 
    ```bash
-   pip install git+https://github.com/mylessaulibio/stop-authority.git
+   pip install stop-authority
    ```
 
 5. **[Agent Incident Ledger](https://github.com/mylessaulibio/agent-incident-ledger)** is a public list of real agent failures, each scored on the same three numbers.
