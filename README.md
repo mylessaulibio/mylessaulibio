@@ -20,7 +20,11 @@ Work through these in order.
 
 5. **[Agent Incident Ledger](https://github.com/mylessaulibio/agent-incident-ledger)** is a public list of real agent failures, each scored on the same three numbers.
 
-6. **[agent-stop-skills](https://github.com/mylessaulibio/agent-stop-skills)** is the earlier home of the skills. The current set lives in [stop-authority-skills](https://github.com/mylessaulibio/stop-authority-skills).
+More tools:
+
+- **[undo-catalog](https://github.com/mylessaulibio/undo-catalog)** is a sourced field guide to which AI agent actions can be undone, with a vendor docs link on every row.
+- **[stop-probes](https://github.com/mylessaulibio/stop-probes)** has runnable stop tests for agent frameworks, using notional tools and scripted offline models.
+- **[mcp-stop-check](https://github.com/mylessaulibio/mcp-stop-check)** cancels a slow MCP tool call and counts what the server still does after the stop order.
 
 ## The three numbers
 
