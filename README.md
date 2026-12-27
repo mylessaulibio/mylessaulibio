@@ -1,30 +1,65 @@
+# Myles Saulibio
+
 I help teams make sure their AI agents can actually be stopped, and I measure what happens after the stop.
 
 This work is for the calm in the tsunami.
 
 ## Start here
 
-Work through these in order.
+**You pressed STOP. Did your AI agent stop?** Pick the door that fits you.
 
-1. **[Stop Authority Kit](https://github.com/mylessaulibio/stop-authority-kit)** is a checklist field guide for owners: who can stop the agent, and how fast?
+| I want to... | Go here |
+| --- | --- |
+| Run a 30-second check in Python | [`pip install stop-authority`](https://github.com/mylessaulibio/stop-authority) |
+| Check my own setup in about 60 seconds, no install | [Brake Drill self-check](https://killswitch.aihabits.ai/?utm_source=github&utm_medium=profile&utm_campaign=start-here) |
+| Read the writing behind the method | [aihabits.ai](https://aihabits.ai) |
 
-2. **[Stop Authority Skills](https://github.com/mylessaulibio/stop-authority-skills)** is for operators. It has six skills: stop owner card, blast-radius scan, pre-action permission gate, agent stop runbook, stop drill, and temptation test.
+### 1. Install the package
 
-3. **[Stop Test Harness](https://github.com/mylessaulibio/stop-test-harness)** is a timed two-step stop test with notional agents. It reports three numbers: time to last action, actions after the stop, and actions that cannot be undone.
+```bash
+pip install stop-authority
+```
 
-4. **[stop-authority](https://github.com/mylessaulibio/stop-authority)** is a Python package for engineers: a post-stop audit, a fail-closed guard, and a blast radius scan. Install it with:
+Save this as `quickstart.py` and run `python quickstart.py`:
 
-   ```bash
-   pip install stop-authority
-   ```
+```python
+from stop_authority import StopAuthority
 
-5. **[Agent Incident Ledger](https://github.com/mylessaulibio/agent-incident-ledger)** is a public list of real agent failures, each scored on the same three numbers.
+sa = StopAuthority("support-bot", stop_owner="Jordan Lee", allow=["read_ticket"])
+print("before stop:", sa.guard("read_ticket").allowed)
+sa.kill(by="anyone", reason="stop drill")
+print("after stop: ", sa.guard("read_ticket").allowed)
+```
 
-More tools:
+Output:
 
-- **[undo-catalog](https://github.com/mylessaulibio/undo-catalog)** is a sourced field guide to which AI agent actions can be undone, with a vendor docs link on every row.
-- **[stop-probes](https://github.com/mylessaulibio/stop-probes)** has runnable stop tests for agent frameworks, using notional tools and scripted offline models.
-- **[mcp-stop-check](https://github.com/mylessaulibio/mcp-stop-check)** cancels a slow MCP tool call and counts what the server still does after the stop order.
+```
+before stop: True
+after stop:  False
+```
+
+Anyone can pull the stop. Only the named stop owner can lift it. Needs Python 3.10 or newer.
+
+### 2. Take the Brake Drill
+
+The [Brake Drill](https://killswitch.aihabits.ai/?utm_source=github&utm_medium=profile&utm_campaign=start-here) is a free self-check: 10 questions, about 60 seconds, no email needed. You get your band, your biggest gap and three next steps. It is a self-check, not an audit.
+
+### 3. Read the writing
+
+[aihabits.ai](https://aihabits.ai) has the notes and essays. Longer pieces are on [Live AI Operations on Substack](https://clarityarchitecture.substack.com/).
+
+## The Stop Authority repos
+
+| Repo | What it is | Start with |
+| --- | --- | --- |
+| [stop-authority](https://github.com/mylessaulibio/stop-authority) | Python package for engineers: a post-stop audit, a fail-closed guard, a pre-call cost cap and a blast radius scan. MIT. | `pip install stop-authority` |
+| [stop-authority-kit](https://github.com/mylessaulibio/stop-authority-kit) | Free kit for owners: who can stop your AI agent, and how fast? Checklist, stop owner card, drill log. Nothing to install. | The filled-in worked example |
+| [stop-authority-skills](https://github.com/mylessaulibio/stop-authority-skills) | Six short skills for operators: stop owner card, blast radius scan, pre-action permission gate, agent stop runbook, stop drill and temptation test. | The "Start here if..." table |
+| [stop-test-harness](https://github.com/mylessaulibio/stop-test-harness) | A timed sandbox Stop Test on notional agents. Counts time to last action, actions after the stop, and actions that cannot be undone. | `stop-test run --agent email --mode deterministic --runs 5` |
+| [agent-incident-ledger](https://github.com/mylessaulibio/agent-incident-ledger) | A public list of real AI agent failures, each scored on the same three numbers, with sources. Says "not reported" when a source does not say. | `data/incidents.csv` |
+| [mcp-stop-check](https://github.com/mylessaulibio/mcp-stop-check) | Cancels a slow MCP tool call and counts what the server still does after the stop. | Its 60-second quick start |
+| [stop-probes](https://github.com/mylessaulibio/stop-probes) | Runnable stop tests for real agent framework code (LangGraph, OpenAI Agents SDK, AutoGen). Notional tools, scripted offline models, no API keys. | `stop-probes run --framework langgraph --runs 1` |
+| [undo-catalog](https://github.com/mylessaulibio/undo-catalog) | A sourced field guide to which AI agent actions can be undone, and how, with a vendor docs link on every row. | `data/actions.csv` |
 
 ## The three numbers
 
@@ -34,8 +69,6 @@ More tools:
 
 The harness counts these on notional runs. The ledger scores real, sourced incidents the same way, and writes "not reported" when a source does not say.
 
-## Check your own agent privately
+## Questions or feedback?
 
-The [Brake Drill](https://killswitch.aihabits.ai/?utm_source=github&utm_medium=profile&utm_campaign=start-here) is a short self-check you can run on your own.
-
-Writing and notes: [aihabits.ai](https://aihabits.ai) · [Live AI Operations on Substack](https://clarityarchitecture.substack.com/)
+Use [aihabits.ai/contact](https://aihabits.ai/contact.html) or open an issue on the repo you were using.
