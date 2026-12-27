@@ -53,6 +53,7 @@ The [Brake Drill](https://killswitch.aihabits.ai/?utm_source=github&utm_medium=p
 | Repo | What it is | Start with |
 | --- | --- | --- |
 | [stop-authority](https://github.com/mylessaulibio/stop-authority) | Python package for engineers: a post-stop audit, a fail-closed guard, a pre-call cost cap and a blast radius scan. MIT. | `pip install stop-authority` |
+| [ai-glasses-stop-authority](https://github.com/mylessaulibio/ai-glasses-stop-authority) | Python package for AI glasses app builders: hard stop, capture pause, consent gate and a tamper-evident audit log. MIT. | `pip install ai-glasses-stop-authority` |
 | [stop-authority-kit](https://github.com/mylessaulibio/stop-authority-kit) | Free kit for owners: who can stop your AI agent, and how fast? Checklist, stop owner card, drill log. Nothing to install. | The filled-in worked example |
 | [stop-authority-skills](https://github.com/mylessaulibio/stop-authority-skills) | Six short skills for operators: stop owner card, blast radius scan, pre-action permission gate, agent stop runbook, stop drill and temptation test. | The "Start here if..." table |
 | [stop-test-harness](https://github.com/mylessaulibio/stop-test-harness) | A timed sandbox Stop Test on notional agents. Counts time to last action, actions after the stop, and actions that cannot be undone. | `stop-test run --agent email --mode deterministic --runs 5` |
@@ -61,6 +62,27 @@ The [Brake Drill](https://killswitch.aihabits.ai/?utm_source=github&utm_medium=p
 | [stop-probes](https://github.com/mylessaulibio/stop-probes) | Runnable stop tests for real agent framework code (LangGraph, OpenAI Agents SDK, AutoGen). Notional tools, scripted offline models, no API keys. | `stop-probes run --framework langgraph --runs 1` |
 | [undo-catalog](https://github.com/mylessaulibio/undo-catalog) | A sourced field guide to which AI agent actions can be undone, and how, with a vendor docs link on every row. | `data/actions.csv` |
 
+## Stop control for AI glasses
+
+[ai-glasses-stop-authority](https://github.com/mylessaulibio/ai-glasses-stop-authority) brings AI agent stop control to AI glasses apps. It is free and open source under the MIT license, and available on [PyPI](https://pypi.org/project/ai-glasses-stop-authority/).
+
+It puts a rare combination of controls in one package, so builders can reuse them instead of writing their own:
+
+- **Hard stop.** The wearer, or anyone else, can block both capture and agent actions.
+- **Capture pause.** Pause camera, microphone, recording and upload while other agent actions, such as cue cards, keep working.
+- **Explicit capture consent.** Each kind of capture needs consent on record. Consent can expire and can be withdrawn.
+- **Stop-owner rule.** Only the named stop owner can resume capture or lift a hard stop. The agent cannot lift it.
+- **Tamper-evident audit log.** Each entry in the local log carries the hash of the entry before it, so builders and reviewers can detect edited, deleted or reordered entries.
+- **Cross-platform Python.** A platform-independent Python package for Windows, Linux and macOS, with Python 3.10 or newer.
+- **Local demo.** Try every control in a terminal without owning glasses.
+
+```bash
+pip install ai-glasses-stop-authority
+ai-glasses-stop demo
+```
+
+**Beta, not certified.** It controls only what your app routes through it. The terminal simulator works today. The adapters for Even Realities G2, MemoMind, MentraOS and Brilliant Labs are stubs and have not been tested on hardware. They do not switch off any hardware.
+
 ## The three numbers
 
 > 1. **Time to last action.** How long from the stop order until the agent's last action.
@@ -68,6 +90,10 @@ The [Brake Drill](https://killswitch.aihabits.ai/?utm_source=github&utm_medium=p
 > 3. **Actions that cannot be undone.** What has no rollback, such as sent mail, spent money, or deleted data.
 
 The harness counts these on notional runs. The ledger scores real, sourced incidents the same way, and writes "not reported" when a source does not say.
+
+## Available for project development
+
+I am available for project development work on AI agent stop control, safety and consent layers for AI glasses, custom hardware adapters, and execution risk engineering. Learn more at [aihabits.ai](https://aihabits.ai) and [killswitch.aihabits.ai](https://killswitch.aihabits.ai), or [get in touch](https://aihabits.ai/contact.html) to discuss your project.
 
 ## Questions or feedback?
 
