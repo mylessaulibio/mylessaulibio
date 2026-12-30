@@ -4,6 +4,8 @@ I help teams make sure their AI agents can actually be stopped, and I measure wh
 
 This work is for the calm in the tsunami.
 
+Try the [Brake Drill demo](https://killswitch.aihabits.ai/?utm_source=github&utm_medium=profile&utm_campaign=profile) to check whether your team can stop an AI agent mid-run. It takes about 60 seconds, with no email or install needed.
+
 ## Start here
 
 **You pressed STOP. Did your AI agent stop?** Pick the door that fits you.
